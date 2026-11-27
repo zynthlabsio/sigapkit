@@ -34,7 +34,7 @@
         `skeleton/ui/` and root `index.html` to the layout.
 
 - [x] 5. Deploy
-  - [ ] 5.1 Enable GitHub Pages (branch `main`, path `/`) via the GitHub API.
-  - [ ] 5.2 Verify live: landing + both app pages return 200; play one full
+  - [x] 5.1 Enable GitHub Pages (branch `main`, path `/`) via the GitHub API.
+  - [x] 5.2 Verify live: landing + both app pages return 200; play one full
         session per app on the live URL (headless browser where available)
         and record the evidence.
