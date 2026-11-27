@@ -19,6 +19,18 @@ Two complete apps prove the skeleton is real, not a demo:
 
 Same engine, same mechanics — only the pack (and its language) differs.
 
+## Live demo
+
+**Play both apps in your browser — no install, no login:**
+**https://zynthlabsio.github.io/sigapkit/**
+
+- [JebakChart](https://zynthlabsio.github.io/sigapkit/apps/jebakchart/) — real signal or trap?
+- [KataBaku](https://zynthlabsio.github.io/sigapkit/apps/katabaku/) — pick the correct PUEBI spelling
+
+The demo is served by GitHub Pages straight from this repo: a static landing
+page plus one thin shell per app (`skeleton/ui/shell.mjs`), all rendering on
+top of the same `createSession` engine the tests exercise.
+
 ## Quick start
 
 Requires Node ≥ 20. No build step.
@@ -51,9 +63,10 @@ deterministic under test.
 1. Copy `skeleton/example/pack.json`, write 8–40 cards in the schema from
    `.kiro/steering/skeleton.md` (every card needs a non-empty `explain`).
 2. Run `node tools/validate-pack.mjs your/pack.json`.
-3. Point any thin UI shell at `createSession` — done. That is the whole
-   skeleton contract, and it is enforced by an agent hook on every pack save
-   (see `.kiro/hooks/`).
+3. Copy an existing app folder (`apps/katabaku/`), drop your `pack.json` in,
+   adjust the title/accent — the shared shell (`skeleton/ui/shell.mjs`) does
+   the rest. That is the whole skeleton contract, and it is enforced by an
+   agent hook on every pack save (see `.kiro/hooks/`).
 
 ## How Kiro was used
 
@@ -80,9 +93,10 @@ This project was built spec-first with **Kiro CLI**:
 
 ```
 .kiro/            specs, steering, hooks, MCP config (required by Kiroween rules — never gitignored)
-skeleton/         engine/ (the skeleton), example/ (smallest valid pack), tests/
-apps/jebakchart/  content pack for the trading-pattern trainer
-apps/katabaku/    content pack for the PUEBI spelling trainer
+index.html        landing page (GitHub Pages) linking both playable apps
+skeleton/         engine/ (the skeleton), ui/ (shared web shell), example/ (smallest valid pack), tests/
+apps/jebakchart/  index.html + app.js + style.css + content pack for the trading-pattern trainer
+apps/katabaku/    index.html + app.js + style.css + content pack for the PUEBI spelling trainer
 tools/            validate-pack.mjs (pack contract CLI), smoke.mjs (headless runner)
 ```
 

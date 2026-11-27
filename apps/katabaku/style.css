@@ -1,0 +1,6 @@
+@import url("../../skeleton/ui/shell.css");
+
+:root {
+  --accent:      #0f766e;
+  --accent-dark: #0d5f59;
+}

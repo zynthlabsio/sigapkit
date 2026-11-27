@@ -1,0 +1,495 @@
+/*
+ * SigapKit — skeleton/ui/shell.css
+ *
+ * Mobile-first shared styles for the shell.
+ * Apps override --accent (default indigo #4f46e5) in their own style.css.
+ * No external assets or fonts.
+ */
+
+/* -------------------------------------------------------------------------
+   Custom properties
+   ---------------------------------------------------------------------- */
+
+:root {
+  --accent:        #4f46e5;
+  --accent-dark:   #3730a3;
+  --correct:       #16a34a;
+  --correct-bg:    #dcfce7;
+  --wrong:         #dc2626;
+  --wrong-bg:      #fee2e2;
+  --timeout:       #d97706;
+  --timeout-bg:    #fef3c7;
+  --text:          #111827;
+  --text-muted:    #6b7280;
+  --surface:       #ffffff;
+  --surface-alt:   #f3f4f6;
+  --border:        #e5e7eb;
+  --radius:        0.75rem;
+  --radius-sm:     0.375rem;
+  --shadow:        0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md:     0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* -------------------------------------------------------------------------
+   Reset & base
+   ---------------------------------------------------------------------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+  background: var(--surface-alt);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+/* Mount wrapper */
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 1rem;
+}
+
+/* -------------------------------------------------------------------------
+   Buttons
+   ---------------------------------------------------------------------- */
+
+.sk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 2px solid transparent;
+  text-decoration: none;
+  transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s;
+  min-height: 2.75rem;        /* comfortable tap target */
+}
+
+.sk-btn:active {
+  transform: scale(0.97);
+}
+
+.sk-btn--primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.sk-btn--primary:hover:not(:disabled) {
+  background: var(--accent-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.sk-btn--primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sk-btn--secondary {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.sk-btn--secondary:hover {
+  background: var(--surface-alt);
+}
+
+.sk-btn--choice {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  text-align: left;
+  box-shadow: var(--shadow);
+  font-weight: 500;
+}
+
+.sk-btn--choice:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.sk-btn--choice:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* -------------------------------------------------------------------------
+   Start screen
+   ---------------------------------------------------------------------- */
+
+.sk-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 36rem;
+  width: 100%;
+  margin: auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.sk-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.sk-card-count {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* -------------------------------------------------------------------------
+   Card view
+   ---------------------------------------------------------------------- */
+
+.sk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 36rem;
+  width: 100%;
+  margin: auto;
+  padding-bottom: 2rem;
+}
+
+/* Timer bar */
+.sk-timer-bar {
+  width: 100%;
+  height: 0.5rem;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sk-timer-bar__fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.1s linear;
+  width: 100%;
+}
+
+/* Progress */
+.sk-progress {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Category chip */
+.sk-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* Prompt */
+.sk-prompt {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+/* Choice buttons container */
+.sk-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* -------------------------------------------------------------------------
+   Explanation view
+   ---------------------------------------------------------------------- */
+
+.sk-explain {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 36rem;
+  width: 100%;
+  margin: auto;
+  padding-bottom: 2rem;
+}
+
+/* Outcome banner */
+.sk-banner {
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.sk-banner--correct {
+  background: var(--correct-bg);
+  color: var(--correct);
+}
+
+.sk-banner--wrong {
+  background: var(--wrong-bg);
+  color: var(--wrong);
+}
+
+.sk-banner--timeout {
+  background: var(--timeout-bg);
+  color: var(--timeout);
+}
+
+/* Explanation text */
+.sk-explanation {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  box-shadow: var(--shadow);
+}
+
+/* -------------------------------------------------------------------------
+   Summary view
+   ---------------------------------------------------------------------- */
+
+.sk-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 36rem;
+  width: 100%;
+  margin: auto;
+  padding-bottom: 2.5rem;
+}
+
+.sk-summary__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+}
+
+.sk-summary__score {
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* Stats grid */
+.sk-summary__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.sk-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  box-shadow: var(--shadow);
+}
+
+.sk-stat__label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sk-stat__value {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.sk-stat__value--correct { color: var(--correct); }
+.sk-stat__value--wrong   { color: var(--wrong); }
+.sk-stat__value--timeout { color: var(--timeout); }
+
+/* Section headings inside summary */
+.sk-summary__section {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+}
+
+/* Category bars */
+.sk-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sk-cat-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sk-cat-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sk-cat-bar {
+  height: 0.6rem;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sk-cat-bar__fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  font-size: 0;        /* hides text node used for width label trick */
+  min-width: 2px;
+}
+
+.sk-cat-pct {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Per-card breakdown */
+.sk-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sk-card-row {
+  display: grid;
+  grid-template-columns: 2rem 2rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.sk-card-row--correct { border-left: 4px solid var(--correct); }
+.sk-card-row--wrong   { border-left: 4px solid var(--wrong); }
+.sk-card-row--timeout { border-left: 4px solid var(--timeout); }
+
+.sk-card-row__num     { color: var(--text-muted); font-size: 0.75rem; }
+.sk-card-row__outcome { font-weight: 700; text-align: center; }
+.sk-card-row--correct .sk-card-row__outcome { color: var(--correct); }
+.sk-card-row--wrong   .sk-card-row__outcome { color: var(--wrong); }
+.sk-card-row--timeout .sk-card-row__outcome { color: var(--timeout); }
+.sk-card-row__points  { text-align: right; font-weight: 600; color: var(--text-muted); }
+
+/* Summary actions */
+.sk-summary__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+/* -------------------------------------------------------------------------
+   Error panel
+   ---------------------------------------------------------------------- */
+
+.sk-error {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 36rem;
+  width: 100%;
+  margin: auto;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.sk-error h2 {
+  font-size: 1.5rem;
+  color: var(--wrong);
+}
+
+.sk-error__message {
+  background: var(--wrong-bg);
+  color: var(--wrong);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+  font-size: 0.875rem;
+  word-break: break-word;
+}
+
+/* -------------------------------------------------------------------------
+   Wider screens — bump max width and font sizes
+   ---------------------------------------------------------------------- */
+
+@media (min-width: 640px) {
+  #app {
+    padding: 2rem;
+  }
+
+  .sk-title {
+    font-size: 2.5rem;
+  }
+
+  .sk-prompt {
+    font-size: 1.375rem;
+  }
+
+  .sk-summary__stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sk-summary__actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .sk-summary__actions .sk-btn {
+    min-width: 10rem;
+  }
+}
