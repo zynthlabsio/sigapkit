@@ -15,7 +15,7 @@ GitHub Pages (repo root, branch main, path /)
 │
 ├── index.html                  landing page (Requirement 1)
 ├── apps/jebakchart/            index.html + app.js + style.css + pack.json
-├── apps/katabaku/              index.html + app.js + style.css + pack.json
+├── apps/wordright/              index.html + app.js + style.css + pack.json
 └── skeleton/
     ├── engine/engine.mjs       createSession (existing, unchanged)
     └── ui/
@@ -94,13 +94,13 @@ view once and stops the loop until the next card starts.
   ```
 
 - `style.css` — `@import "../../skeleton/ui/shell.css";` plus one accent
-  colour variable per app (JebakChart: amber; KataBaku: teal).
+  colour variable per app (JebakChart: amber; WordRight: blue).
 
 ### Root `index.html`
 
 Static landing: project name, the one-paragraph skeleton explanation
 (Req 1.3), two app cards with links to `apps/jebakchart/` and
-`apps/katabaku/`, a link to the GitHub repo, and a footer noting the
+`apps/wordright/`, a link to the GitHub repo, and a footer noting the
 Kiroween 2026 Skeleton Crew entry. Inline `<style>` (no external CSS) so the
 landing has no dependency on the shell.
 

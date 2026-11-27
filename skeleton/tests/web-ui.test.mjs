@@ -9,7 +9,7 @@ import { createSession } from "../engine/engine.mjs";
 
 const repoRoot = new URL("../../", import.meta.url).pathname;
 const read = (rel) => readFileSync(repoRoot + rel, "utf8");
-const APPS = ["jebakchart", "katabaku"];
+const APPS = ["jebakchart", "wordright"];
 
 test("each app folder holds exactly the four prescribed files", () => {
   for (const app of APPS) {
@@ -50,7 +50,7 @@ test("app pages wire mount, stylesheet and module script", () => {
 test("landing page links both apps and the repo", () => {
   const html = read("index.html");
   assert.match(html, /href="(\.\/)?apps\/jebakchart\/"/);
-  assert.match(html, /href="(\.\/)?apps\/katabaku\/"/);
+  assert.match(html, /href="(\.\/)?apps\/wordright\/"/);
   assert.match(html, /github\.com\/zynthlabsio\/sigapkit/);
 });
 

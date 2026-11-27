@@ -18,8 +18,8 @@
 - [x] 2. Per-app shells
   - [x] 2.1 `apps/jebakchart/{index.html, app.js, style.css}` — bootstrap +
         amber accent. _Requirements: 5.1, 5.2_
-  - [x] 2.2 `apps/katabaku/{index.html, app.js, style.css}` — bootstrap +
-        teal accent. _Requirements: 5.1, 5.2_
+  - [x] 2.2 `apps/wordright/{index.html, app.js, style.css}` — bootstrap +
+        blue accent. _Requirements: 5.1, 5.2_
 
 - [x] 3. Landing page
   - [x] 3.1 Root `index.html`: skeleton explanation, both app cards with

@@ -21,7 +21,7 @@ repo first.
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL serve a landing page at the repo root (`index.html`) that
-   names each proof app (JebakChart, KataBaku), says what it trains, and links
+   names each proof app (JebakChart, WordRight), says what it trains, and links
    to that app's page.
 2. THE SYSTEM SHALL require no build step, login, or server-side code: the
    landing page and every app page SHALL be static files servable by GitHub

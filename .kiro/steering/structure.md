@@ -15,7 +15,7 @@ inclusion: always
 │   └── README.md           # "build a new app from this skeleton" guide
 ├── apps/
 │   ├── jebakchart/         # proof app 1 — its own folder, own pack.json
-│   └── katabaku/           # proof app 2 — its own folder, own pack.json
+│   └── wordright/           # proof app 2 — its own folder, own pack.json
 ├── index.html              # GitHub Pages landing page linking both apps
 ├── tools/
 │   └── validate-pack.mjs   # content-pack validator (hook + CLI)

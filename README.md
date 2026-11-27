@@ -15,9 +15,9 @@ Two complete apps prove the skeleton is real, not a demo:
 | App | Folder | What it trains |
 |---|---|---|
 | **JebakChart** | `apps/jebakchart/` | Indonesian beginner traders: spot real candlestick signals vs. traps (fakeouts, FOMO candles, dead-cat bounces) before they lose money. |
-| **KataBaku** | `apps/katabaku/` | Indonesian writers & students: pick the correct standard spelling (PUEBI/KBBI) under time pressure, with the rule explained after every card. |
+| **WordRight** | `apps/wordright/` | Writers, students, and professionals: pick the correct English spelling of the words people misspell most, under time pressure, with the rule explained after every card. |
 
-Same engine, same mechanics — only the pack (and its language) differs.
+Same engine, same mechanics — only the pack differs.
 
 ## Live demo
 
@@ -25,7 +25,7 @@ Same engine, same mechanics — only the pack (and its language) differs.
 **https://zynthlabsio.github.io/sigapkit/**
 
 - [JebakChart](https://zynthlabsio.github.io/sigapkit/apps/jebakchart/) — real signal or trap?
-- [KataBaku](https://zynthlabsio.github.io/sigapkit/apps/katabaku/) — pick the correct PUEBI spelling
+- [WordRight](https://zynthlabsio.github.io/sigapkit/apps/wordright/) — spell the most-misspelled English words right
 
 The demo is served by GitHub Pages straight from this repo: a static landing
 page plus one thin shell per app (`skeleton/ui/shell.mjs`), all rendering on
@@ -63,7 +63,7 @@ deterministic under test.
 1. Copy `skeleton/example/pack.json`, write 8–40 cards in the schema from
    `.kiro/steering/skeleton.md` (every card needs a non-empty `explain`).
 2. Run `node tools/validate-pack.mjs your/pack.json`.
-3. Copy an existing app folder (`apps/katabaku/`), drop your `pack.json` in,
+3. Copy an existing app folder (`apps/wordright/`), drop your `pack.json` in,
    adjust the title/accent — the shared shell (`skeleton/ui/shell.mjs`) does
    the rest. That is the whole skeleton contract, and it is enforced by an
    agent hook on every pack save (see `.kiro/hooks/`).
@@ -96,7 +96,7 @@ This project was built spec-first with **Kiro CLI**:
 index.html        landing page (GitHub Pages) linking both playable apps
 skeleton/         engine/ (the skeleton), ui/ (shared web shell), example/ (smallest valid pack), tests/
 apps/jebakchart/  index.html + app.js + style.css + content pack for the trading-pattern trainer
-apps/katabaku/    index.html + app.js + style.css + content pack for the PUEBI spelling trainer
+apps/wordright/   index.html + app.js + style.css + content pack for the English spelling trainer
 tools/            validate-pack.mjs (pack contract CLI), smoke.mjs (headless runner)
 ```
 

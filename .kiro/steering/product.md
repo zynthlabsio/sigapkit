@@ -23,9 +23,10 @@ pack plus a thin shell, never a new engine.
    money to fake candlestick signals and FOMO traps. The drill trains them to
    tell a genuine pattern from a trap pattern under time pressure, with an
    explanation after every answer.
-2. **KataBaku** (`apps/katabaku/`) — Indonesian students and writers who
-   systematically misspell standard words (baku vs. tidak baku, PUEBI rules).
-   The same tap/hold mechanic trains the correct form until it becomes reflex.
+2. **WordRight** (`apps/wordright/`) — students, writers, and professionals
+   who systematically misspell common English words (double letters, silent
+   letters, tricky endings). The same mechanic trains the correct form until
+   it becomes reflex.
 
 Both audiences share one trait: the skill being trained is *fast recognition*,
 not slow recall. That is why the timer is a first-class part of the product,

@@ -15,8 +15,8 @@ validator (`tools/validate-pack.mjs`), and the example pack together.
 ```jsonc
 {
   "id": "jebakchart-basics",        // kebab-case, unique per pack
-  "title": "JebakChart — Pola Dasar",
-  "lang": "id",                     // BCP-47 language of the content
+  "title": "JebakChart — Pattern Basics",
+  "lang": "en",                     // BCP-47 language of the content
   "version": 1,
   "config": {
     "startTimeMs": 8000,            // time budget for the first card
@@ -26,17 +26,17 @@ validator (`tools/validate-pack.mjs`), and the example pack together.
     "speedBonusMax": 50             // extra points at instant answer, linear
   },
   "ui": {                           // every visible label comes from here
-    "start": "Mulai", "correct": "Benar!", "wrong": "Kurang tepat",
-    "timeout": "Waktu habis", "finish": "Selesai", "score": "Skor"
+    "start": "Start", "correct": "Correct!", "wrong": "Not quite",
+    "timeout": "Time's up", "finish": "Finish", "score": "Score"
   },
   "cards": [
     {
-      "id": "hammer-asli",
-      "category": "pola-asli",      // free-form; drives per-category stats
+      "id": "hammer-real",
+      "category": "real-pattern",   // free-form; drives per-category stats
       "prompt": "…question or stimulus text…",
       "choices": [
-        { "id": "a", "text": "Sinyal asli" },
-        { "id": "b", "text": "Jebakan" }
+        { "id": "a", "text": "Genuine signal" },
+        { "id": "b", "text": "Trap" }
       ],
       "answer": "a",                // id of the correct choice
       "explain": "…why, shown after answering…"   // REQUIRED, never empty
@@ -53,4 +53,4 @@ validator (`tools/validate-pack.mjs`), and the example pack together.
 - `config` values are positive integers; `minTimeMs` ≤ `startTimeMs`.
 - Card ids are unique within the pack.
 - Content language follows `lang`; explanations must teach, not mock the
-  learner ("salah!" alone is a failed explanation).
+  learner ("wrong!" alone is a failed explanation).
