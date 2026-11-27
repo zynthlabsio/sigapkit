@@ -9,12 +9,14 @@ inclusion: always
 ├── .kiro/                  # specs, steering, hooks, settings — NEVER gitignored
 ├── skeleton/
 │   ├── engine/engine.mjs   # THE engine — the only place timing/scoring live
+│   ├── ui/                 # THE web shell (shell.mjs + shell.css) — renders any pack; no scoring logic
 │   ├── example/pack.json   # smallest valid pack; the living schema example
-│   ├── tests/              # unit + property tests for the engine
+│   ├── tests/              # unit + property tests for the engine, contract tests for the UI
 │   └── README.md           # "build a new app from this skeleton" guide
 ├── apps/
 │   ├── jebakchart/         # proof app 1 — its own folder, own pack.json
 │   └── katabaku/           # proof app 2 — its own folder, own pack.json
+├── index.html              # GitHub Pages landing page linking both apps
 ├── tools/
 │   └── validate-pack.mjs   # content-pack validator (hook + CLI)
 ├── LICENSE                 # MIT — must stay detectable by GitHub
