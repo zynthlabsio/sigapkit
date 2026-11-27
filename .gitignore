@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Logs & OS noise
+*.log
+.DS_Store
+
+# Local test output
+coverage/
+
+# NOTE: .kiro/ is intentionally NOT ignored. The Kiroween 2026 rules require
+# the /.kiro directory (specs, steering, hooks) to be visible in the repo.

@@ -1,0 +1,1 @@
+{"mcpServers":{"context7":{"args":["-y","@upstash/context7-mcp"],"autoApprove":["resolve-library-id","get-library-docs"],"command":"npx","disabled":false,"env":{}}}}
