@@ -46,9 +46,9 @@ function renderStart(mount, pack, onStart) {
   mount.append(
     el("div", { class: "sk-start" },
       el("h1", { class: "sk-title" }, pack.title),
-      el("p", { class: "sk-card-count" }, `${totalCards} Kartu`),
+      el("p", { class: "sk-card-count" }, `${totalCards} Cards`),
       el("button", { class: "sk-btn sk-btn--primary", onclick: onStart },
-        pack.ui?.start ?? "Mulai"
+        pack.ui?.start ?? "Start"
       )
     )
   );
@@ -131,10 +131,10 @@ function renderExplain(mount, session, pack, onNext) {
 
   const outcomeText =
     outcome === "correct"
-      ? (pack.ui?.correct ?? "Benar!")
+      ? (pack.ui?.correct ?? "Correct!")
       : outcome === "incorrect"
-      ? (pack.ui?.wrong ?? "Salah!")
-      : (pack.ui?.timeout ?? "Waktu habis!");
+      ? (pack.ui?.wrong ?? "Wrong!")
+      : (pack.ui?.timeout ?? "Time's up!");
 
   const bannerClass =
     outcome === "correct"
@@ -149,7 +149,7 @@ function renderExplain(mount, session, pack, onNext) {
       el("div", { class: bannerClass }, outcomeText),
       el("p", { class: "sk-explanation" }, explanation),
       el("button", { class: "sk-btn sk-btn--primary", onclick: onNext },
-        "Lanjut"
+        "Next"
       )
     )
   );
@@ -198,40 +198,40 @@ function renderSummary(mount, session, pack, onPlayAgain) {
   clear(mount);
   mount.append(
     el("div", { class: "sk-summary" },
-      el("h2", { class: "sk-summary__title" }, "Skor akhir"),
+      el("h2", { class: "sk-summary__title" }, "Final score"),
       el("div", { class: "sk-summary__score" }, String(s.totalScore)),
       el("div", { class: "sk-summary__stats" },
         el("div", { class: "sk-stat" },
-          el("span", { class: "sk-stat__label" }, "Benar"),
+          el("span", { class: "sk-stat__label" }, "Correct"),
           el("span", { class: "sk-stat__value sk-stat__value--correct" }, String(s.correctCount))
         ),
         el("div", { class: "sk-stat" },
-          el("span", { class: "sk-stat__label" }, "Salah"),
+          el("span", { class: "sk-stat__label" }, "Wrong"),
           el("span", { class: "sk-stat__value sk-stat__value--wrong" }, String(s.incorrectCount))
         ),
         el("div", { class: "sk-stat" },
-          el("span", { class: "sk-stat__label" }, "Habis"),
+          el("span", { class: "sk-stat__label" }, "Timed out"),
           el("span", { class: "sk-stat__value sk-stat__value--timeout" }, String(s.timeoutCount))
         ),
         el("div", { class: "sk-stat" },
-          el("span", { class: "sk-stat__label" }, "Akurasi"),
+          el("span", { class: "sk-stat__label" }, "Accuracy"),
           el("span", { class: "sk-stat__value" }, `${accuracyPct}%`)
         ),
         el("div", { class: "sk-stat" },
-          el("span", { class: "sk-stat__label" }, "Rentetan terbaik"),
+          el("span", { class: "sk-stat__label" }, "Best streak"),
           el("span", { class: "sk-stat__value" }, String(s.bestStreak))
         )
       ),
-      el("h3", { class: "sk-summary__section" }, "Per kategori"),
+      el("h3", { class: "sk-summary__section" }, "By category"),
       el("div", { class: "sk-cat-list" }, ...catBars),
-      el("h3", { class: "sk-summary__section" }, "Per kartu"),
+      el("h3", { class: "sk-summary__section" }, "By card"),
       el("div", { class: "sk-card-list" }, ...cardRows),
       el("div", { class: "sk-summary__actions" },
         el("button", { class: "sk-btn sk-btn--primary", onclick: onPlayAgain },
-          "Main lagi"
+          "Play again"
         ),
         el("a", { class: "sk-btn sk-btn--secondary", href: "../../index.html" },
-          "Beranda"
+          "Home"
         )
       )
     )
@@ -242,10 +242,10 @@ function renderError(mount, message) {
   clear(mount);
   mount.append(
     el("div", { class: "sk-error" },
-      el("h2", {}, "Terjadi kesalahan"),
+      el("h2", {}, "Something went wrong"),
       el("p", { class: "sk-error__message" }, message),
       el("a", { class: "sk-btn sk-btn--secondary", href: "../../index.html" },
-        "Beranda"
+        "Home"
       )
     )
   );
@@ -302,7 +302,7 @@ export async function startApp({ packUrl, mount }) {
   let pack;
   try {
     const res = await fetch(packUrl);
-    if (!res.ok) throw new Error(`HTTP ${res.status} saat mengambil ${packUrl}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status} while fetching ${packUrl}`);
     pack = await res.json();
   } catch (err) {
     renderError(mount, err.message);
