@@ -37,7 +37,7 @@ Requires Node ≥ 20. No build step.
 
 ```bash
 npm install        # dev-only: fast-check for the property tests
-npm test           # 33 tests: unit + fast-check property tests + smoke
+npm test           # 48 tests: unit + fast-check property tests + smoke
 npm run validate   # validate all shipped content packs against the contract
 npm run smoke      # play the example pack headlessly and print the summary
 ```

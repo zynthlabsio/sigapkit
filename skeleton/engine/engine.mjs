@@ -114,22 +114,20 @@ function budgetForCard(config, cardIndex) {
 }
 
 // ---------------------------------------------------------------------------
-// createSession
+// Session builder — shared by createSession and createReviewSession
+// (.kiro/specs/review-missed-cards/design.md). Callers validate first.
 // ---------------------------------------------------------------------------
 
 /**
- * @param {object} pack      - A content pack object.
+ * @param {object} pack      - A content pack object (already validated).
  * @param {object} [options]
  * @param {function} [options.now=Date.now]       - Clock source () => number.
  * @param {function} [options.random=Math.random] - RNG source () => number in [0,1).
  * @param {boolean}  [options.shuffleCards=false] - Randomise card order.
+ * @param {object} meta      - { isReview, reviewOfCount } for summary().
  * @returns {Session}
- * @throws {Error} if the pack is invalid.
  */
-export function createSession(pack, options = {}) {
-  // Validate before touching anything else (Requirements 1.1–1.7)
-  validatePack(pack);
-
+function buildSession(pack, options, meta) {
   const clockFn = options.now ?? Date.now;
   const random = options.random ?? Math.random;
   const shuffleCards = options.shuffleCards === true;
@@ -358,6 +356,9 @@ export function createSession(pack, options = {}) {
       bestStreak,
       categoryStats,
       cards: results.slice(), // defensive copy
+      // Review-missed-cards Requirement 2.4
+      isReview: meta.isReview,
+      reviewOfCount: meta.reviewOfCount,
     };
   }
 
@@ -371,4 +372,89 @@ export function createSession(pack, options = {}) {
     advanceFromExplain,
     summary,
   };
+}
+
+// ---------------------------------------------------------------------------
+// createSession
+// ---------------------------------------------------------------------------
+
+/**
+ * @param {object} pack      - A content pack object.
+ * @param {object} [options] - See buildSession.
+ * @returns {Session}
+ * @throws {Error} if the pack is invalid.
+ */
+export function createSession(pack, options = {}) {
+  // Validate before touching anything else (Requirements 1.1–1.7)
+  validatePack(pack);
+
+  return buildSession(pack, options, {
+    isReview: false,
+    reviewOfCount: pack.cards.length,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// createReviewSession (.kiro/specs/review-missed-cards/requirements.md)
+// ---------------------------------------------------------------------------
+
+/**
+ * Builds a second-chance session containing only the cards the learner
+ * missed (outcome "incorrect" or "timeout") in a finished session.
+ *
+ * @param {object} pack            - The same pack the original session used.
+ * @param {object} previousSummary - summary() of a finished session.
+ * @param {object} [options]       - See buildSession.
+ * @returns {Session}
+ * @throws {Error} if the pack is invalid, the summary names an unknown
+ *                 card, or there are no missed cards to review.
+ */
+export function createReviewSession(pack, previousSummary, options = {}) {
+  // Requirement 1.5 — same structural validation as createSession
+  validatePack(pack);
+
+  const previousCards =
+    previousSummary && Array.isArray(previousSummary.cards)
+      ? previousSummary.cards
+      : [];
+
+  // Collect missed card ids, first-seen order, de-duplicated (Req. 1.1)
+  const missedIds = [];
+  const seen = new Set();
+  for (const result of previousCards) {
+    if (
+      (result.outcome === "incorrect" || result.outcome === "timeout") &&
+      !seen.has(result.cardId)
+    ) {
+      seen.add(result.cardId);
+      missedIds.push(result.cardId);
+    }
+  }
+
+  // Requirement 1.2 — nothing missed means nothing to review
+  if (missedIds.length === 0) {
+    throw new Error("createReviewSession: no missed cards to review");
+  }
+
+  // Requirement 1.3 — every missed id must exist in the pack
+  const packIds = new Set(pack.cards.map((c) => c.id));
+  for (const id of missedIds) {
+    if (!packIds.has(id)) {
+      throw new Error(
+        `createReviewSession: summary references unknown card id '${id}'`
+      );
+    }
+  }
+
+  // Requirement 1.4 — the subset may be smaller than the 8-card pack
+  // minimum, so it goes straight to the builder without re-validating.
+  const subsetPack = {
+    ...pack,
+    cards: pack.cards.filter((c) => seen.has(c.id)),
+  };
+
+  return buildSession(subsetPack, options, {
+    isReview: true,
+    reviewOfCount: previousCards.length,
+  });
 }
